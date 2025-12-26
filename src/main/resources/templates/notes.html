@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>我的安全筆記本</title>
+</head>
+<body>
+    <h1>📝 我的筆記本</h1>
+    
+    <form action="/notes" method="post" th:object="${note}" autocomplete="off">
+        
+        <textarea name="content" 
+                  placeholder="寫下你的秘密... (最多50字)" 
+                  rows="4" cols="50"
+                  required 
+                  maxlength="50"></textarea>
+        
+        <div style="color: red;" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
+        
+        <br />
+        <button type="submit">💾 儲存筆記</button>
+    </form>
+
+    <hr />
+
+    <h3>📜 筆記列表：</h3>
+    <ul>
+        <li th:each="note : ${notes}">
+            <span th:text="${note.content}"></span>
+        </li>
+    </ul>
+
+    <br />
+    <a href="/logout">登出</a>
+</body>
+</html>

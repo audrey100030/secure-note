@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>資安專案 - 註冊測試</title>
+</head>
+<body>
+    <h2>🔐 使用者註冊測試</h2>
+    <form action="/api/auth/register" method="post">
+        <div>
+            <label>帳號 (Username):</label>
+            <input type="text" name="username" required>
+        </div>
+        <br>
+        <div>
+            <label>密碼 (Password):</label>
+            <input type="password" name="password" required>
+        </div>
+        <br>
+        <button type="submit">送出註冊</button>
+    </form>
+</body>
+</html>

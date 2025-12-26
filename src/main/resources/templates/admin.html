@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>管理員後台</title>
+</head>
+<body style="background-color: #f0f0f0;"> <h1>🕵️‍♂️ 管理員秘密監控室</h1>
+    
+    <p>這裡可以看到所有使用者的筆記...</p>
+    
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>作者</th>
+            <th>內容</th>
+        </tr>
+        <tr th:each="note : ${allNotes}">
+            <td th:text="${note.id}"></td>
+            <td th:text="${note.username}" style="color: blue; font-weight: bold;"></td>
+            <td th:text="${note.content}"></td>
+        </tr>
+    </table>
+
+    <br />
+    <a href="/logout">登出</a>
+</body>
+</html>
